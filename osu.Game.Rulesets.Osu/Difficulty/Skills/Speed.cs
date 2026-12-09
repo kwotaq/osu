@@ -100,7 +100,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
             if (consistentTopObject == 0)
                 return 0;
 
-            return ObjectDifficulties.Sum(d => DiffUtils.Logistic(d / consistentTopObject, 0.5, 10, 0.3));
+            return ObjectDifficulties.Sum(d => DiffUtils.Logistic(d / consistentTopObject, 0.88, 10, 1.1));
         }
 
         public double CountTopWeightedSliders(double difficultyValue)
@@ -117,7 +117,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Skills
                 return 0;
 
             // Use a weighted sum of all notes. Constants are arbitrary and give nice values
-            return sliderStrains.Sum(s => DiffUtils.Logistic(s / consistentTopObject, 0.5, 10, 0.3));
+            return sliderStrains.Sum(s => DiffUtils.Logistic(s / consistentTopObject, 0.88, 10, 1.1));
         }
     }
 }

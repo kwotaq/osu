@@ -247,7 +247,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty
             {
                 double relevantMissCount = Math.Min(effectiveMissCount + speedEstimatedSliderBreaks, totalImperfectHits + countSliderTickMiss);
 
-                speedValue *= calculateMissPenalty(relevantMissCount, attributes.SpeedDifficultStrainCount);
+                speedValue *= 0.93 * DiffUtils.Pow(0.96, relevantMissCount);
             }
 
             if (mods.Any(m => m is OsuModBlinds))
