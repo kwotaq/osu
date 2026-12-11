@@ -42,7 +42,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Evaluators.Aim
 
             double angleSwitchingBonus = calculateAngleSwitchingBonus(osuCurrObj, osuPrevObj);
 
-            double agilityDifficulty = (1 + angleSwitchingBonus) * 20_000_000 / DiffUtils.Pow(combinedDelta, 3.3);
+            double agilityDifficulty = (1 + angleSwitchingBonus) * 30_000_000 / DiffUtils.Pow(combinedDelta, 3.4);
 
             agilityDifficulty += osuCurrObj.SmallCircleBonus * 5.0;
 
