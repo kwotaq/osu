@@ -142,8 +142,7 @@ namespace osu.Game.Tests.Visual.Gameplay
             {
                 localConfig.SetValue(OsuSetting.KeyOverlay, false);
                 var kcd = hudOverlay.ChildrenOfType<KeyCounterDisplay>().FirstOrDefault();
-                if (kcd != null)
-                    kcd.AlwaysVisible.Value = false;
+                kcd?.AlwaysVisible.Value = false;
             });
 
             AddStep("set showhud false", () => hudOverlay.ShowHud.Value = false);
@@ -272,7 +271,7 @@ namespace osu.Game.Tests.Visual.Gameplay
                 hudOverlay = new HUDOverlay(null, Array.Empty<Mod>(), new PlayerConfiguration());
 
                 // Add any key just to display the key counter visually.
-                hudOverlay.InputCountController.Add(new KeyCounterKeyboardTrigger(Key.Space));
+                hudOverlay.InputCountController.Add(new TestSceneKeyCounter.KeyCounterKeyboardTrigger(Key.Space));
 
                 scoreProcessor.Combo.Value = 1;
 
