@@ -43,7 +43,7 @@ namespace osu.Game.Rulesets.Osu.Difficulty.Evaluators.Speed
         private static double calculateSpeedBonus(double deltaTime)
         {
             const double min_speed_bonus = 200; // 200 BPM 1/4th
-            const double speed_balancing_factor = 44;
+            const double speed_balancing_factor = 34;
 
             // speedBonus will be 0.0 for BPM < 200
             double speedBonus = 0.0;
